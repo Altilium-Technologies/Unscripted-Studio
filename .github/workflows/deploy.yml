@@ -19,6 +19,9 @@ jobs:
   # JOB 1: Build React frontend
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
 
     steps:
       - name: Checkout repository
@@ -38,6 +41,8 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload frontend artifact
         uses: actions/upload-pages-artifact@v4
