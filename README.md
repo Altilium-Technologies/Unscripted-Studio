@@ -184,6 +184,16 @@ media links must be updated using verified business details.
 The website can be deployed using a compatible hosting
 platform.
 
+### GitHub Pages
+
+Before the first deployment, open the repository's
+**Settings → Pages → Build and deployment** and set
+**Source** to **GitHub Actions**. The workflow token cannot
+create the Pages site automatically.
+
+The `main` branch workflow builds the site and deploys
+`dist/client` to GitHub Pages.
+
 Before deployment:
 
 - Configure the production database.

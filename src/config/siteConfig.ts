@@ -1,3 +1,5 @@
+import { publicAsset } from '../utils/publicAsset';
+
 export interface NavLinkItem {
   label: string;
   to: string;
@@ -29,8 +31,8 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'Unscripted Studios',
   tagline: 'Every Great Story Deserves to Be Heard.',
-  logo: '/logo.jpeg',
-  footerLogo: '/logo.png',
+  logo: publicAsset('logo.jpeg'),
+  footerLogo: publicAsset('logo.png'),
   logoAlt: 'Unscripted Studios official logo',
   bookingPath: '/contact#booking',
   timezone: 'Asia/Kolkata',

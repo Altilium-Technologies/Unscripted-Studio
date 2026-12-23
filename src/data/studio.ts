@@ -11,16 +11,17 @@ import type {
   GalleryItem,
   StudioPhotoKey,
 } from '../types/service';
+import { publicAsset } from '../utils/publicAsset';
 
 export const photos: Record<StudioPhotoKey, string> = {
-  hero: '/images/studio/hero.webp',
-  lounge: '/images/studio/lounge.webp',
-  mic: '/images/facilities/mic.webp',
-  camera: '/images/facilities/camera.webp',
-  audio: '/images/services/audio.webp',
-  reels: '/images/services/reels.webp',
-  dressing: '/images/facilities/dressing.webp',
-  videoEditing: '/images/facilities/video-editing.png',
+  hero: publicAsset('images/studio/hero.webp'),
+  lounge: publicAsset('images/studio/lounge.webp'),
+  mic: publicAsset('images/facilities/mic.webp'),
+  camera: publicAsset('images/facilities/camera.webp'),
+  audio: publicAsset('images/services/audio.webp'),
+  reels: publicAsset('images/services/reels.webp'),
+  dressing: publicAsset('images/facilities/dressing.webp'),
+  videoEditing: publicAsset('images/facilities/video-editing.png'),
 };
 
 export const galleryItems: readonly GalleryItem[] = [
