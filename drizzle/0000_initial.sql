@@ -1,0 +1,7 @@
+CREATE TABLE inquiries (
+ id TEXT PRIMARY KEY NOT NULL, created_at TEXT NOT NULL,
+ name TEXT NOT NULL, email TEXT NOT NULL, mobile TEXT NOT NULL,
+ service TEXT NOT NULL, date TEXT NOT NULL, time TEXT NOT NULL,
+ duration TEXT NOT NULL, guests INTEGER NOT NULL, requirements TEXT NOT NULL DEFAULT '',
+ package TEXT NOT NULL DEFAULT ''
+);
