@@ -1,5 +1,5 @@
 
-name: Deploy Frontend to GitHub Pages
+name: Deploy Unscripted Studios Frontend
 
 on:
   push:
@@ -9,22 +9,22 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+
+  # JOB 1: Build React frontend
+  build:
     runs-on: ubuntu-latest
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,16 +33,32 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build React frontend
+      - name: Build frontend
         run: npm run build
 
-      - name: Upload frontend
-        uses: actions/upload-pages-artifact@v3
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload frontend artifact
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist/client
 
+  # JOB 2: Deploy after build completes
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
 
