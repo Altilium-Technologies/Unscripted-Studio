@@ -4,6 +4,7 @@ import tailwind from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwind()],
+  base: '/Unscripted-Studio/',
   server: {
     host: '0.0.0.0',
     allowedHosts: ['surpass-diary-hypnotism.ngrok-free.dev'],
