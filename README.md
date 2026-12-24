@@ -51,7 +51,6 @@ The official Unscripted Studios logo must be preserved without modification.
 - Blog Details
 - Contact
 - Booking
-- Admin Dashboard
 
 ## Studio Services
 
@@ -76,9 +75,6 @@ The official Unscripted Studios logo must be preserved without modification.
 - SEO-friendly page metadata
 - Smooth animations and transitions
 - WhatsApp and social media integration support
-
-
-## Installation and Setup
 
 ### Prerequisites
 
@@ -135,17 +131,6 @@ npm run preview
 
 Submitting an inquiry does not automatically confirm
 a recording session.
-
-## Admin Dashboard Requirements
-
-The admin dashboard must provide:
-
-- Secure administrator authentication
-- View all booking inquiries
-- Search and filter bookings
-- Individual booking details
-- Update booking status
-- Export booking details as CSV
 
 ### Booking Statuses
 
