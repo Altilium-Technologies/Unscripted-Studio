@@ -17,7 +17,10 @@ export function Footer() {
             high-quality content.
           </p>
           <strong>{siteConfig.tagline}</strong>
-          <SocialLinks />
+          <div className="footer-social">
+            <h3>Follow Our Journey</h3>
+            <SocialLinks iconSize={24} />
+          </div>
         </div>
 
         <div>
@@ -39,7 +42,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3>Contact</h3>
+          <h3>Connect With Us</h3>
           <p className="footer-contact-item">
             <MapPin size={18} aria-hidden="true" />
             <span>

@@ -1,77 +1,41 @@
-import { useId } from 'react';
+import instagramIcon from './instagram.png';
+import whatsappIcon from './whatsapp.png';
+import youtubeIcon from './youtube.png';
 
 export interface BrandIconProps {
   size?: number;
   className?: string;
 }
 
-export function InstagramIcon({ size = 22, className }: BrandIconProps) {
-  const gradientId = useId();
+interface ImageBrandIconProps extends BrandIconProps {
+  src: string;
+}
 
+/** Render a decorative brand PNG icon at an explicit square size. */
+function ImageBrandIcon({ src, size = 22, className }: ImageBrandIconProps) {
   return (
-    <svg
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-    >
-      <defs>
-        <radialGradient id={gradientId} cx="30%" cy="107%" r="150%">
-          <stop offset="0%" stopColor="#fdf497" />
-          <stop offset="5%" stopColor="#fdf497" />
-          <stop offset="45%" stopColor="#fd5949" />
-          <stop offset="60%" stopColor="#d6249f" />
-          <stop offset="90%" stopColor="#285AEB" />
-        </radialGradient>
-      </defs>
-      <rect
-        x="2"
-        y="2"
-        width="20"
-        height="20"
-        rx="5.5"
-        fill={`url(#${gradientId})`}
-      />
-      <rect
-        x="5.75"
-        y="5.75"
-        width="12.5"
-        height="12.5"
-        rx="3.6"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="1.7"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="3"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="1.7"
-      />
-      <circle cx="15.85" cy="8.15" r="0.95" fill="#ffffff" />
-    </svg>
+      className={className ? `brand-icon ${className}` : 'brand-icon'}
+      style={{ width: size, height: size }}
+    />
   );
 }
 
+export function InstagramIcon({ size = 22, className }: BrandIconProps) {
+  return <ImageBrandIcon src={instagramIcon} size={size} className={className} />;
+}
+
 export function YouTubeIcon({ size = 22, className }: BrandIconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        fill="#FF0000"
-        d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"
-      />
-      <path fill="#FFFFFF" d="M9.6 15.57V8.43L15.85 12 9.6 15.57z" />
-    </svg>
-  );
+  return <ImageBrandIcon src={youtubeIcon} size={size} className={className} />;
+}
+
+export function WhatsAppIcon({ size = 20, className }: BrandIconProps) {
+  return <ImageBrandIcon src={whatsappIcon} size={size} className={className} />;
 }
 
 export function LocationIcon({ size = 20, className }: BrandIconProps) {

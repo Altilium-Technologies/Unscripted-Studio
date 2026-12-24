@@ -1,9 +1,15 @@
-import { Mail, MapPin, MessageCircle } from 'lucide-react';
+import {
+  LocationIcon,
+  MailIcon,
+  WhatsAppIcon,
+} from '../../assets/icons/BrandIcons';
 import { siteConfig } from '../../config/siteConfig';
+import { formatWhatsApp } from '../../utils/contact';
 import { SocialLinks } from '../common/SocialLinks';
 
 export function ContactInfo() {
   const { address, email, whatsapp, mapEmbed, mapUrl } = siteConfig.contact;
+  const whatsappInfo = formatWhatsApp(whatsapp);
 
   return (
     <aside className="contact-info">
@@ -14,7 +20,7 @@ export function ContactInfo() {
       </p>
 
       <div className="contact-line">
-        <MapPin />
+        <LocationIcon />
         <div>
           <strong>Studio address</strong>
           <p>{address || 'Address to be announced'}</p>
@@ -22,7 +28,7 @@ export function ContactInfo() {
       </div>
 
       <div className="contact-line">
-        <Mail />
+        <MailIcon />
         <div>
           <strong>Email</strong>
           <p>
@@ -36,23 +42,26 @@ export function ContactInfo() {
       </div>
 
       <div className="contact-line">
-        <MessageCircle />
+        <WhatsAppIcon />
         <div>
           <strong>WhatsApp</strong>
           <p>
-            {whatsapp ? (
-              <a
-                href={`https://wa.me/${whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat on WhatsApp
-              </a>
+            {whatsappInfo ? (
+              <a href={whatsappInfo.telUrl}>{whatsappInfo.display}</a>
             ) : (
               'Number to be announced'
             )}
           </p>
-          {!whatsapp && (
+          {whatsappInfo ? (
+            <a
+              className="button secondary"
+              href={whatsappInfo.waUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Chat on WhatsApp
+            </a>
+          ) : (
             <button type="button" className="button secondary" disabled>
               Chat on WhatsApp
             </button>
@@ -86,7 +95,7 @@ export function ContactInfo() {
         </>
       ) : (
         <div className="map">
-          <MapPin size={30} />
+          <LocationIcon size={30} />
           <strong>Google Maps</strong>
           <p>Location will appear when the studio address is confirmed.</p>
         </div>

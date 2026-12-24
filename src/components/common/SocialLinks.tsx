@@ -1,10 +1,14 @@
-import { Instagram, Youtube } from 'lucide-react';
+import { InstagramIcon, YouTubeIcon } from '../../assets/icons/BrandIcons';
 import { siteConfig } from '../../config/siteConfig';
 
-export function SocialLinks() {
+interface SocialLinksProps {
+  iconSize?: number;
+}
+
+export function SocialLinks({ iconSize }: SocialLinksProps) {
   const links = [
-    { label: 'Instagram', url: siteConfig.socials.instagram, Icon: Instagram },
-    { label: 'YouTube', url: siteConfig.socials.youtube, Icon: Youtube },
+    { label: 'Instagram', url: siteConfig.socials.instagram, Icon: InstagramIcon },
+    { label: 'YouTube', url: siteConfig.socials.youtube, Icon: YouTubeIcon },
   ];
 
   return (
@@ -18,7 +22,7 @@ export function SocialLinks() {
             rel="noreferrer"
             aria-label={label}
           >
-            <Icon />
+            <Icon size={iconSize} />
           </a>
         ) : (
           <span
@@ -26,7 +30,7 @@ export function SocialLinks() {
             title={`${label} link pending`}
             aria-label={`${label} link pending`}
           >
-            <Icon />
+            <Icon size={iconSize} />
           </span>
         ),
       )}

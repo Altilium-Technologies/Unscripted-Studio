@@ -46,8 +46,9 @@ export const siteConfig: SiteConfig = {
     { label: 'Contact', to: '/contact' },
   ],
   contact: {
-    email: import.meta.env.VITE_STUDIO_EMAIL || '',
-    whatsapp: import.meta.env.VITE_STUDIO_WHATSAPP || '',
+    email:
+      import.meta.env.VITE_STUDIO_EMAIL || 'unscripted.studio27@gmail.com',
+    whatsapp: import.meta.env.VITE_STUDIO_WHATSAPP || '919606907574',
     address:
       import.meta.env.VITE_STUDIO_ADDRESS ||
       '97-B, 4th Main Rd, nr. Ayyapaswamy Temple, Vijaya Bank Layout, Bilekahalli, Bengaluru, Karnataka 560076',
@@ -59,7 +60,11 @@ export const siteConfig: SiteConfig = {
       'https://share.google/0fxUwzgCfrcL5XuXn',
   },
   socials: {
-    instagram: import.meta.env.VITE_STUDIO_INSTAGRAM ?? '',
-    youtube: import.meta.env.VITE_STUDIO_YOUTUBE ?? '',
+    instagram:
+      import.meta.env.VITE_STUDIO_INSTAGRAM ||
+      'https://www.instagram.com/unscripted_studios_blr?fqnt=MWdqZGVmbnB2c29nYQ%3D%3D',
+    youtube:
+      import.meta.env.VITE_STUDIO_YOUTUBE ||
+      'https://youtube.com/@unscripted_studios_blr?si=qxf9b7dEtTdjz3hl',
   },
 };
